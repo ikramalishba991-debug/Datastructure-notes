@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures & Algorithms: The Complete Guide</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles & Animations -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #cbd5e1; /* slate-300 */
+        }
+
+        /* Custom gradient text */
+        .gradient-text {
+            @apply text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500;
+        }
+        
+        /* Gradient for cards */
+        .card-gradient-border {
+            background: linear-gradient(#1e293b, #1e293b) padding-box,
+                        linear-gradient(to right, #38bdf8, #8b5cf6) border-box;
+            border: 1px solid transparent;
+        }
+
+        /* Scroll-in Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animated line for complexity chart */
+        .chart-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw-line 2s ease-in-out forwards;
+        }
+
+        @keyframes draw-line {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Keyframes for scroll-in */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .fade-in-section.is-visible {
+            animation: slideInUp 0.7s ease-out forwards;
+        }
+        
+        /* Pseudo-code block styling */
+        .pseudo-code {
+            @apply bg-slate-800 border border-slate-700 rounded-lg p-4 text-sm text-blue-200 font-mono overflow-x-auto;
+        }
+        .pseudo-code strong {
+            @apply text-blue-300;
+        }
+        .pseudo-code .comment {
+            @apply text-green-400;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <header class="h-screen w-full flex flex-col justify-center items-center text-center p-4 relative">
+        <div class="absolute inset-0 w-full h-full bg-slate-900 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_90%)]"></div>
+        
+        <div class="relative z-10">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold gradient-text mb-6">
+                Data Structures
+                <span class="block text-white text-4xl md:text-6xl lg:text-7xl mt-2">&</span>
+                Algorithms
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto">
+                Your complete interactive guide for exam preparation. All the concepts, algorithms, and complexities, explained clearly.
+            </p>
+            <div class="mt-20 animate-bounce">
+                <svg class="w-8 h-8 text-blue-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7-7-7 7"></path></svg>
+                <p class="text-blue-400 text-sm font-medium">Scroll to Begin</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="container mx-auto px-4 py-16 max-w-5xl">
+
+        <!-- 1. Data Structures: Definition -->
+        <section class="mb-24 fade-in-section">
+            <h2 class="text-4xl font-bold mb-6 gradient-text">1. What is a Data Structure?</h2>
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-1">
+                    <p class="text-lg mb-4">
+                        A <strong class="text-blue-300">data structure</strong> is the logical or mathematical model of a particular organization of data.
+                    </p>
+                    <p class="text-lg mb-4">
+                        Think of it as a blueprint for storing and organizing data in a computer so it can be used efficiently. When choosing a data structure, you must consider two things:
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-lg">
+                        <li>It must be rich enough to mirror the <strong class="text-white">actual relationships</strong> of the data in the real world.</li>
+                        <li>It must be simple enough that you can <strong class="text-white">process the data effectively</strong>.</li>
+                    </ul>
+                </div>
+                <div class="flex-1 w-full max-w-sm">
+                    <!-- Animated SVG -->
+                    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                        <text x="10" y="20" fill="#cbd5e1" font-size="10">Unorganized Data</text>
+                        <rect x="10" y="30" width="20" height="20" fill="#38bdf8" class="fade-in-section is-visible" style="animation-delay: 0.2s;"/>
+                        <rect x="35" y="30" width="20" height="20" fill="#38bdf8" class="fade-in-section is-visible" style="animation-delay: 0.4s;"/>
+                        <rect x="60" y="30" width="20" height="20" fill="#38bdf8" class="fade-in-section is-visible" style="animation-delay: 0.6s;"/>
+                        
+                        <text x="100" y="20" fill="#cbd5e1" font-size="10">Organized Structure (Array)</text>
+                        <rect x="100" y="30" width="20" height="20" fill="#8b5cf6" class="fade-in-section is-visible" style="animation-delay: 0.8s;"/>
+                        <rect x="120" y="30" width="20" height="20" fill="#8b5cf6" class="fade-in-section is-visible" style="animation-delay: 1s;"/>
+                        <rect x="140" y="30" width="20" height="20" fill="#8b5cf6" class="fade-in-section is-visible" style="animation-delay: 1.2s;"/>
+                        <rect x="100" y="29" width="60" height="22" fill="none" stroke="#8b5cf6" stroke-width="1"/>
+                    </svg>
+                    <p class="text-center text-sm text-slate-400">Data is organized into a specific structure (like an array) for efficient use.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Classification of Data Structures -->
+        <section class="mb-24 fade-in-section">
+            <h2 class="text-4xl font-bold mb-8 gradient-text text-center">2. Classification of Data Structures</h2>
+            
+            <!-- Animated Diagram -->
+            <div class="w-full p-4">
+                <svg width="100%" height="350" viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                    <style>
+                        .diag-box { fill: #1e293b; stroke: #8b5cf6; stroke-width: 1; }
+                        .diag-text { fill: #e2e8f0; font-size: 14px; font-weight: 500; }
+                        .diag-line { stroke: #475569; stroke-width: 1; }
+                        .diag-line, .diag-box, .diag-text { opacity: 0; animation: fadeIn 0.5s ease-out forwards; }
+                    </style>
+                    
+                    <!-- Level 0 -->
+                    <rect x="175" y="10" width="150" height="40" rx="5" class="diag-box" style="animation-delay: 0.1s;"/>
+                    <text x="250" y="35" text-anchor="middle" class="diag-text" style="animation-delay: 0.2s;">Data Structures</text>
+                    
+                    <!-- Lines to Level 1 -->
+                    <line x1="250" y1="50" x2="125" y2="90" class="diag-line" style="animation-delay: 0.3s;"/>
+                    <line x1="250" y1="50" x2="375" y2="90" class="diag-line" style="animation-delay: 0.3s;"/>
+                    
+                    <!-- Level 1 -->
+                    <rect x="50" y="90" width="150" height="40" rx="5" class="diag-box" style="animation-delay: 0.5s;"/>
+                    <text x="125" y="115" text-anchor="middle" class="diag-text" style="animation-delay: 0.6s;">Primitive</text>
+                    
+                    <rect x="300" y="90" width="150" height="40" rx="5" class="diag-box" style="animation-delay: 0.7s;"/>
+                    <text x="375" y="115" text-anchor="middle" class="diag-text" style="animation-delay: 0.8s;">Non-Primitive</text>
+                    
+                    <!-- Lines to Level 2 -->
+                    <line x1="375" y1="130" x2="300" y2="170" class="diag-line" style="animation-delay: 0.9s;"/>
+                    <line x1="375" y1="130" x2="450" y2="170" class="diag-line" style="animation-delay: 0.9s;"/>
+                    
+                    <!-- Level 2 (from Non-Primitive) -->
+                    <rect x="225" y="170" width="150" height="40" rx="5" class="diag-box" style="animation-delay: 1.1s;"/>
+                    <text x="300" y="195" text-anchor="middle" class="diag-text" style="animation-delay: 1.2s;">Linear</text>
+                    
+                    <rect x="375" y="170" width="150" height="40" rx="5" class="diag-box" style="animation-delay: 1.3s;"/>
+                    <text x="450" y="195" text-anchor="middle" class="diag-text" style="animation-delay: 1.4s;">Non-Linear</text>
+                    
+                    <!-- Level 3 Examples -->
+                    <text x="60" y="160" fill="#cbd5e1" font-size="12" style="animation-delay: 1.5s;">Integer, Real,</text>
+                    <text x="60" y="175" fill="#cbd5e1" font-size="12" style="animation-delay: 1.6s;">Character, Boolean</text>
+                    
+                    <text x="235" y="240" fill="#cbd5e1" font-size="12" style="animation-delay: 1.7s;">Arrays, Stacks,</text>
+                    <text x="235" y="255" fill="#cbd5e1" font-size="12" style="animation-delay: 1.8s;">Queues, Linked Lists</text>
+                    
+                    <text x="385" y="240" fill="#cbd5e1" font-size="12" style="animation-delay: 1.9s;">Trees, Graphs</text>
+                </svg>
+            </div>
+
+            <!-- Explanations -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Primitive -->
+                <div class="p-6 rounded-lg bg-slate-800 fade-in-section">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Primitive Data Structures</h3>
+                    <p>These are the basic, fundamental data types that are not composed of other data types. They are the building blocks for all other data structures. The book lists them as <strong class="text-white">integer, real (float), character, and boolean</strong>.</p>
+                </div>
+                <!-- Non-Primitive -->
+                <div class="p-6 rounded-lg bg-slate-800 fade-in-section">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Non-Primitive Data Structures</h3>
+                    <p>These are more complex data structures created using primitive data types. They are used to store collections of data. They are further classified into Linear and Non-Linear.</p>
+                </div>
+                <!-- Linear -->
+                <div class="p-6 rounded-lg bg-slate-800 fade-in-section md:col-span-2">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Linear Data Structures</h3>
+                    <p class="mb-2">A data structure is <strong class="text-white">linear</strong> if its elements form a sequence or a linear list. The data is arranged in a sequential, linear fashion.</p>
+                    <p class="text-sm text-slate-400"><strong class="text-slate-300">Imp Note:</strong> "Linear" describes the logical relationship, not necessarily the memory storage. An <strong class="text-white">Array</strong> is stored sequentially in memory, but a <strong class="text-white">Linked List</strong> is also linear, even though its elements are scattered in memory, connected by pointers.</p>
+                </div>
+                <!-- Non-Linear -->
+                <div class="p-6 rounded-lg bg-slate-800 fade-in-section md:col-span-2">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Non-Linear Data Structures</h3>
+                    <p class="mb-2">A data structure is <strong class="text-white">non-linear</strong> if the data is not arranged in a sequence. These structures represent data with hierarchical or network-like relationships.</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><strong class="text-white">Trees:</strong> Represent hierarchical data (e.g., a file system, an organization chart).</li>
+                        <li><strong class="text-white">Graphs:</strong> Represent network relationships (e.g., cities connected by roads, social media friendships).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Data Structure Operations -->
+        <section class="mb-24 fade-in-section">
+            <h2 class="text-4xl font-bold mb-8 gradient-text text-center">3. Data Structure Operations</h2>
+            <p class="text-center text-lg mb-8">These are the fundamental actions you perform on the data within a structure.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Traversing -->
+                <div class="p-6 rounded-lg card-gradient-border bg-slate-800 transform transition-transform hover:scale-105">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Traversing</h3>
+                    <p>Accessing each record or element exactly once so it can be processed. Also known as "visiting".</p>
+                </div>
+                <!-- Searching -->
+                <div class="p-6 rounded-lg card-gradient-border bg-slate-800 transform transition-transform hover:scale-105">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Searching</h3>
+                    <p>Finding the location of a record with a given key, or finding all records that meet a condition.</p>
+                </div>
+                <!-- Inserting -->
+                <div class="p-6 rounded-lg card-gradient-border bg-slate-800 transform transition-transform hover:scale-105">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Inserting</h3>
+                    <p>Adding a new record or element to the data structure.</p>
+                </div>
+                <!-- Deleting -->
+                <div class="p-6 rounded-lg card-gradient-border bg-slate-800 transform transition-transform hover:scale-105">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Deleting</h3>
+                    <p>Removing a record or element from the data structure.</p>
+                </div>
+                <!-- Sorting -->
+                <div class="p-6 rounded-lg card-gradient-border bg-slate-800 transform transition-transform hover:scale-105">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Sorting</h3>
+                    <p>Arranging the records in some logical order (e.g., alphabetical or numerical).</p>
+                </div>
+                <!-- Merging -->
+                <div class="p-6 rounded-lg card-gradient-border bg-slate-800 transform transition-transform hover:scale-105">
+                    <h3 class="text-2xl font-bold text-blue-300 mb-3">Merging</h3>
+                    <p>Combining the records from two different sorted files into a single, sorted file.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Algorithms -->
+        <section class="mb-24 fade-in-section">
+            <h2 class="text-4xl font-bold mb-6 gradient-text">4. All About Algorithms</h2>
+            <p class="text-xl mb-6">
+                The <strong class="text-blue-300">complexity</strong> of an algorithm is a function, f(n), that measures the running time (Time Complexity) and/or storage space (Space Complexity) required in terms of the input size, n.
+            </p>
+            
+            <h3 class="text-2xl font-bold text-white mb-4">Analysis Cases</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="p-4 rounded-lg bg-slate-800 text-center">
+                    <h4 class="text-lg font-bold text-red-400">Worst Case</h4>
+                    <p class="text-sm">The <strong class="text-white">maximum</strong> value of f(n) for any possible input. This is the most common and important analysis.</p>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-800 text-center">
+                    <h4 class="text-lg font-bold text-yellow-400">Average Case</h4>
+                    <p class="text-sm">The <strong class="text-white">expected</strong> value of f(n), based on a probabilistic assumption about the input data.</p>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-800 text-center">
+                    <h4 class="text-lg font-bold text-green-400">Best Case</h4>
+                    <p class="text-sm">The <strong class="text-white">minimum</strong> possible value of f(n).</p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white mb-6 text-center">Asymptotic Notation (Rate of Growth)</h3>
+            
+            <!-- Complexity Chart -->
+            <div class="bg-slate-800 p-6 rounded-lg mb-8 fade-in-section">
+                <h4 class="text-xl font-bold text-white mb-4 text-center">Visualizing Complexity</h4>
+                <svg width="100%" height="250" viewBox="0 0 400 250" class="mx-auto">
+                    <!-- Axes -->
+                    <line x1="40" y1="230" x2="380" y2="230" stroke="#475569" stroke-width="2"/>
+                    <line x1="40" y1="20" x2="40" y2="230" stroke="#475569" stroke-width="2"/>
+                    <text x="380" y="245" fill="#475569" font-size="12" text-anchor="end">Input Size (n)</text>
+                    <text x="35" y="25" fill="#475569" font-size="12" text-anchor="end" transform="rotate(-90, 35, 25)">Time</text>
+
+                    <!-- O(n^2) - Red -->
+                    <path d="M 40 229 Q 150 150, 380 30" stroke="#f87171" stroke-width="2" fill="none" class="chart-line" style="animation-delay: 0.2s;"/>
+                    <text x="360" y="30" fill="#f87171" font-size="12">O(n2)</text>
+                    
+                    <!-- O(n log n) - Yellow -->
+                    <path d="M 40 229 Q 200 180, 380 90" stroke="#facc15" stroke-width="2" fill="none" class="chart-line" style="animation-delay: 0.4s;"/>
+                    <text x="360" y="90" fill="#facc15" font-size="12">O(n log n)</text>
+                    
+                    <!-- O(n) - Blue -->
+                    <path d="M 40 229 L 380 150" stroke="#60a5fa" stroke-width="2" fill="none" class="chart-line" style="animation-delay: 0.6s;"/>
+                    <text x="360" y="150" fill="#60a5fa" font-size="12">O(n)</text>
+                    
+                    <!-- O(log n) - Purple -->
+                    <path d="M 40 229 Q 300 210, 380 190" stroke="#a78bfa" stroke-width="2" fill="none" class="chart-line" style="animation-delay: 0.8s;"/>
+                    <text x="360" y="190" fill="#a78bfa" font-size="12">O(log n)</text>
+                    
+                    <!-- O(1) - Green -->
+                    <path d="M 40 220 L 380 220" stroke="#4ade80" stroke-width="2" fill="none" class="chart-line" style="animation-delay: 1s;"/>
+                    <text x="360" y="220" fill="#4ade80" font-size="12">O(1)</text>
+                </svg>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-lg bg-slate-800">
+                    <h4 class="text-xl font-bold text-blue-300 mb-2">Big O ($O$)</h4>
+                    <p>Defines an <strong class="text-white">UPPER BOUND</strong>. It tells us that the algorithm's runtime will be *no worse than* this. It's the most common notation.</p>
+                    <p class="font-mono text-sm mt-2 text-slate-400">f(n) &lt;= M * |g(n)|</p>
+                </div>
+                <div class="p-6 rounded-lg bg-slate-800">
+                    <h4 class="text-xl font-bold text-blue-300 mb-2">Omega ($\Omega$)</h4>
+                    <p>Defines a <strong class="text-white">LOWER BOUND</strong>. The algorithm will take *at least* this much time. </p>
+                    <p class="font-mono text-sm mt-2 text-slate-400">f(n) &gt;= M * |g(n)|</p>
+                </div>
+                <div class="p-6 rounded-lg bg-slate-800">
+                    <h4 class="text-xl font-bold text-blue-300 mb-2">Theta ($\Theta$)</h4>
+                    <p>Defines a <strong class="text-white">TIGHT BOUND</strong> (both upper and lower). The runtime is *exactly* this, within a constant factor.</p>
+                    <p class="font-mono text-sm mt-2 text-slate-400">c1*|g(n)| &lt;= |f(n)| &lt;= c2*|g(n)|</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Algorithmic Notations (Book Style) -->
+        <section class="mb-24 fade-in-section">
+            <h2 class="text-4xl font-bold mb-6 gradient-text">6. Algorithmic Notations (from the Book)</h2>
+            <p class="text-lg mb-6">The book uses a specific pseudocode style. Understanding it is key to reading the algorithms.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-2">Variables & Assignment</h4>
+                    <p class="mb-2">Variables are uppercase. The assignment operator is `:=` (dots-equal).</p>
+                    <div class="pseudo-code">
+                        <strong>Set</strong> K := 1 <br>
+                        <strong>Set</strong> MAX := DATA[1]
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-2">Input / Output</h4>
+                    <p class="mb-2">Uses `Read:` and `Write:` commands.</p>
+                    <div class="pseudo-code">
+                        <strong>Read:</strong> A, B, C <br>
+                        <strong>Write:</strong> LOC, MAX
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-2">Loops (Iteration)</h4>
+                    <p class="mb-2">The book uses `Repeat for` (counted) and `Repeat while` (conditional) loops.</p>
+                    <div class="pseudo-code">
+                        <strong>Repeat</strong> for K = 1 to N: <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;... <span class="comment">[Module]</span> ... <br>
+                        [End of loop.]
+                        <br><br>
+                        <strong>Repeat</strong> Steps 3 and 4 while K &lt;= N: <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;... <span class="comment">[Module]</span> ... <br>
+                        [End of loop.]
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-2">Conditionals (Selection)</h4>
+                    <p class="mb-2">Standard `If-Then-Else` logic.</p>
+                    <div class="pseudo-code">
+                        <strong>If</strong> condition, <strong>then:</strong> <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;... <span class="comment">[Module A]</span> ... <br>
+                        <strong>Else:</strong> <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;... <span class="comment">[Module B]</span> ... <br>
+                        [End of If structure.]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Core Algorithms Explained -->
+        <section class="mb-16 fade-in-section">
+            <h2 class="text-4xl font-bold mb-10 gradient-text text-center">7. Core Algorithms Explained</h2>
+
+            <!-- Searching -->
+            <div class="mb-16 fade-in-section">
+                <h3 class="text-3xl font-bold text-white mb-6">Searching Algorithms</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    <!-- Linear Search -->
+                    <div class="p-6 rounded-lg bg-slate-800">
+                        <h4 class="text-2xl font-bold text-blue-300 mb-3">Linear Search</h4>
+                        <p class="mb-4">Compares the target `ITEM` with each element in the array `DATA`, one by one, from the start. It's simple but can be slow.</p>
+                        <!-- Animated SVG for Linear Search -->
+                        <svg width="100%" height="80" viewBox="0 0 300 80" class="mb-4">
+                            <style>
+                                @keyframes linear-search {
+                                    0% { transform: translateX(15px); }
+                                    20% { transform: translateX(55px); }
+                                    40% { transform: translateX(95px); }
+                                    60% { transform: translateX(135px); }
+                                    80% { transform: translateX(175px); }
+                                    100% { transform: translateX(175px); }
+                                }
+                                .search-box { fill: #334155; }
+                                .target-box { fill: #8b5cf6; }
+                                .search-head { animation: linear-search 5s infinite linear; }
+                            </style>
+                            <text x="0" y="20" fill="#cbd5e1" font-size="12">DATA:</text>
+                            <rect x="0" y="30" width="30" height="30" rx="2" class="search-box"/>
+                            <text x="15" y="50" fill="#e2e8f0" text-anchor="middle">5</text>
+                            <rect x="40" y="30" width="30" height="30" rx="2" class="search-box"/>
+                            <text x="55" y="50" fill="#e2e8f0" text-anchor="middle">2</text>
+                            <rect x="80" y="30" width="30" height="30" rx="2" class="search-box"/>
+                            <text x="95" y="50" fill="#e2e8f0" text-anchor="middle">9</text>
+                            <rect x="120" y="30" width="30" height="30" rx="2" class="search-box"/>
+                            <text x="135" y="50" fill="#e2e8f0" text-anchor="middle">1</text>
+                            <rect x="160" y="30" width="30" height="30" rx="2" class="target-box"/>
+                            <text x="175" y="50" fill="#e2e8f0" text-anchor="middle">7</text>
+                            
+                            <text x="210" y="50" fill="#cbd5e1" font-size="12">Find: 7</text>
+                            
+                            <g class="search-head">
+                                <circle cx="0" cy="0" r="10" stroke="#38bdf8" stroke-width="2" fill="none"/>
+                                <line x1="8" y1="8" x2="14" y2="14" stroke="#38bdf8" stroke-width="2"/>
+                            </g>
+                        </svg>
+                        
+                        <div class="pseudo-code">
+                            <strong>Repeat</strong> for K = 1 to N:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<strong>If</strong> ITEM = DATA[K], <strong>then:</strong><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Set LOC := K<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exit<br>
+                            [End of loop.]<br>
+                            Set LOC := 0
+                        </div>
+                        <p class="text-center font-bold text-xl mt-4">Complexity: <span class="text-red-400">O(n)</span></p>
+                    </div>
+                    
+                    <!-- Binary Search -->
+                    <div class="p-6 rounded-lg bg-slate-800">
+                        <h4 class="text-2xl font-bold text-blue-300 mb-3">Binary Search</h4>
+                        <p class="mb-4">A highly efficient search that <strong class="text-yellow-300">requires the array to be sorted</strong>. It repeatedly divides the search interval in half.</p>
+                        <!-- Animated SVG for Binary Search -->
+                        <svg width="100%" height="80" viewBox="0 0 300 80" class="mb-4">
+                            <style>
+                                @keyframes fade-half { 0% { opacity: 1; } 50% { opacity: 0.2; } 100% { opacity: 0.2; } }
+                                .search-box-b { fill: #334155; }
+                                .target-box-b { fill: #8b5cf6; }
+                                .fade-left { animation: fade-half 3s infinite; }
+                                .fade-right { opacity: 0.2; }
+                            </style>
+                            <text x="0" y="20" fill="#cbd5e1" font-size="12">Sorted DATA:</text>
+                            <rect x="0" y="30" width="30" height="30" rx="2" class="search-box-b fade-left"/>
+                            <text x="15" y="50" fill="#e2e8f0" text-anchor="middle" class="fade-left">1</text>
+                            <rect x="40" y="30" width="30" height="30" rx="2" class="search-box-b fade-left"/>
+                            <text x="55" y="50" fill="#e2e8f0" text-anchor="middle" class="fade-left">2</text>
+                            <rect x="80" y="30" width="30" height="30" rx="2" class="search-box-b fade-left"/>
+                            <text x="95" y="50" fill="#e2e8f0" text-anchor="middle" class="fade-left">5</text>
+                            <rect x="120" y="30" width="30" height="30" rx="2" class="search-box-b"/>
+                            <text x="135" y="50" fill="#e2e8f0" text-anchor="middle">7</text>
+                            <polygon points="135,25 130,15 140,15" fill="#38bdf8"/>
+                            <rect x="160" y="30" width="30" height="30" rx="2" class="target-box-b"/>
+                            <text x="175" y="50" fill="#e2e8f0" text-anchor="middle">9</text>
+                            <rect x="200" y="30" width="30" height="30" rx="2" class="search-box-b fade-right"/>
+                            <text x="215" y="50" fill="#e2e8f0" text-anchor="middle" class="fade-right">12</text>
+                        </svg>
+                        
+                        <div class="pseudo-code">
+                            Set BEG := 1, END := N<br>
+                            <strong>Repeat</strong> while BEG &lt;= END:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;Set MID := (BEG + END) / 2<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<strong>If</strong> ITEM = DATA[MID], <strong>then:</strong> Exit<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Else if</strong> ITEM &lt; DATA[MID], <strong>then:</strong><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Set END := MID - 1<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Else:</strong> Set BEG := MID + 1<br>
+                            [End of loop.]
+                        </div>
+                        <p class="text-center font-bold text-xl mt-4">Complexity: <span class="text-green-400">O(log n)</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sorting -->
+            <div class="mb-16 fade-in-section">
+                <h3 class="text-3xl font-bold text-white mb-6">Sorting Algorithms</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    <!-- Bubble Sort -->
+                    <div class="p-6 rounded-lg bg-slate-800">
+                        <h4 class="text-2xl font-bold text-blue-300 mb-3">Bubble Sort</h4>
+                        <p class="mb-4">Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. The largest elements "bubble" to the end.</p>
+                        <!-- Animated SVG for Bubble Sort -->
+                        <svg width="100%" height="80" viewBox="0 0 200 80" class="mb-4 mx-auto">
+                            <style>
+                                @keyframes swap1 { 0% { transform: translateX(0); } 50% { transform: translateX(30px); } 100% { transform: translateX(30px); } }
+                                @keyframes swap2 { 0% { transform: translateX(0); } 50% { transform: translateX(-30px); } 100% { transform: translateX(-30px); } }
+                                .bar1 { animation: swap1 3s infinite ease-in-out; }
+                                .bar2 { animation: swap2 3s infinite ease-in-out; }
+                            </style>
+                            <text x="0" y="15" fill="#cbd5e1" font-size="12">Swap: 5 > 2</text>
+                            <rect x="0" y="50" width="20" height="20" fill="#38bdf8" />
+                            <rect x="30" y="30" width="20" height="40" fill="#f87171" class="bar1"/>
+                            <rect x="60" y="40" width="20" height="30" fill="#60a5fa" class="bar2"/>
+                            <rect x="90" y="20" width="20" height="50" fill="#38bdf8" />
+                        </svg>
+                        
+                        <div class="pseudo-code">
+                            <strong>Repeat</strong> for I = 1 to N-1:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Repeat</strong> for J = 1 to N-I:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>If</strong> DATA[J] > DATA[J+1], <strong>then:</strong><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Interchange DATA[J] & DATA[J+1]<br>
+                            [End of loops.]
+                        </div>
+                        <p class="text-center font-bold text-xl mt-4">Complexity: <span class="text-red-400">O(n2)</span></p>
+                    </div>
+                    
+                    <!-- Selection Sort -->
+                    <div class="p-6 rounded-lg bg-slate-800">
+                        <h4 class="text-2xl font-bold text-blue-300 mb-3">Selection Sort</h4>
+                        <p class="mb-4">Finds the smallest element in the unsorted part of the array and swaps it with the first unsorted element. Repeats this process.</p>
+                        <!-- Animated SVG for Selection Sort -->
+                        <svg width="100%" height="80" viewBox="0 0 200 80" class="mb-4 mx-auto">
+                             <style>
+                                @keyframes find-min { 
+                                    0% { transform: translateX(30px); } 
+                                    25% { transform: translateX(60px); } 
+                                    50% { transform: translateX(90px); } 
+                                    75% { transform: translateX(120px); }
+                                    100% { transform: translateX(30px); } 
+                                }
+                                .scanner { animation: find-min 4s infinite linear; }
+                            </style>
+                            <text x="0" y="15" fill="#cbd5e1" font-size="12">Find Smallest & Swap</text>
+                            <rect x="0" y="30" width="20" height="40" fill="#f87171" /> <!-- K=1 -->
+                            <rect x="30" y="40" width="20" height="30" fill="#60a5fa" /> <!-- Min -->
+                            <rect x="60" y="50" width="20" height="20" fill="#38bdf8" />
+                            <rect x="90" y="20" width="20" height="50" fill="#38bdf8" />
+                            <rect x="120" y="45" width="20" height="25" fill="#38bdf8" />
+                            <!-- Scanner line -->
+                            <line x1="0" y1="75" x2="0" y2="15" stroke="#facc15" stroke-width="1" class="scanner" stroke-dasharray="2 2"/>
+                        </svg>
+                        
+                        <div class="pseudo-code">
+                            <strong>Repeat</strong> for K = 1 to N-1:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;Set MIN := DATA[K], LOC := K<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Repeat</strong> for J = K+1 to N:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>If</strong> MIN > DATA[J], <strong>then:</strong><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Set MIN := DATA[J], LOC := J<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;[End of inner loop.]<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;Interchange DATA[K] & DATA[LOC]
+                        </div>
+                        <p class="text-center font-bold text-xl mt-4">Complexity: <span class="text-red-400">O(n2)</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stacks & Queues -->
+            <div class="fade-in-section">
+                <h3 class="text-3xl font-bold text-white mb-6">Stacks & Queues</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    
+                    <!-- Stack -->
+                    <div class="p-6 rounded-lg bg-slate-800">
+                        <h4 class="text-2xl font-bold text-blue-300 mb-3">Stack (LIFO)</h4>
+                        <p class="mb-4">A <strong class="text-white">Last-In, First-Out</strong> (LIFO) structure. The last item added is the first one removed. Think of a stack of dishes.</p>
+                        <!--  -->
+                        <div class="h-48 relative border-b-4 border-l-4 border-r-4 border-slate-600 w-3/4 mx-auto mb-4 p-2 flex flex-col-reverse items-center">
+                            <div class="w-10/12 h-8 bg-purple-500 text-white flex items-center justify-center font-bold">TOP</div>
+                            <div class="w-10/12 h-8 bg-purple-600 text-white flex items-center justify-center font-bold">...</div>
+                            <div class="w-10/12 h-8 bg-purple-700 text-white flex items-center justify-center font-bold">...</div>
+                            <div class="absolute top-2 left-0 text-blue-400 w-1/2 text-center">PUSH (Add) ↓</div>
+                            <div class="absolute top-2 right-0 text-red-400 w-1/2 text-center">POP (Remove) ↑</div>
+                        </div>
+                        
+                        <div class="pseudo-code">
+                            <strong class="text-blue-300">PUSH(ITEM):</strong><br>
+                            <span class="comment">1. Check for Overflow</span><br>
+                            2. Set TOP := TOP + 1<br>
+                            3. Set STACK[TOP] := ITEM
+                            <br><br>
+                            <strong class="text-blue-300">POP():</strong><br>
+                            <span class="comment">1. Check for Underflow</span><br>
+                            2. Set ITEM := STACK[TOP]<br>
+                            3. Set TOP := TOP - 1<br>
+                            4. Return ITEM
+                        </div>
+                    </div>
+                    
+                    <!-- Queue -->
+                    <div class="p-6 rounded-lg bg-slate-800">
+                        <h4 class="text-2xl font-bold text-blue-300 mb-3">Queue (FIFO)</h4>
+                        <p class="mb-4">A <strong class="text-white">First-In, First-Out</strong> (FIFO) structure. The first item added is the first one removed. Think of a line at a bus stop.</p>
+                        <!--  -->
+                        <div class="h-40 relative w-full mx-auto mb-4 p-2 flex items-center">
+                            <div class="text-red-400 text-center -ml-2">
+                                &larr; DEQUEUE<br>(Remove from FRONT)
+                            </div>
+                            <div class="flex-1 h-12 bg-slate-700 border-t-4 border-b-4 border-slate-600 flex items-center px-2 space-x-2">
+                                <div class="w-8 h-8 bg-purple-500 text-white flex items-center justify-center font-bold">F</div>
+                                <div class="w-8 h-8 bg-purple-600 text-white flex items-center justify-center font-bold">...</div>
+                                <div class="w-8 h-8 bg-purple-700 text-white flex items-center justify-center font-bold">R</div>
+                            </div>
+                            <div class="text-blue-400 text-center -mr-2">
+                                ENQUEUE &rarr;<br>(Add to REAR)
+                            </div>
+                        </div>
+
+                        <div class="pseudo-code">
+                            <strong class="text-blue-300">ENQUEUE(ITEM):</strong><br>
+                            <span class="comment">1. Check for Overflow</span><br>
+                            2. Set REAR := REAR + 1<br>
+                            3. Set QUEUE[REAR] := ITEM
+                            
+                            <br><br>
+                            <strong class="text-blue-300">DEQUEUE():</strong><br>
+                            <span class="comment">1. Check for Underflow</span><br>
+                            2. Set ITEM := QUEUE[FRONT]<br>
+                            3. Set FRONT := FRONT + 1<br>
+                            4. Return ITEM
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center p-8 border-t border-slate-800">
+        <p class="text-slate-400">Created to help you ace your Data Structures exam. Good luck!</p>
+    </footer>
+
+    <!-- JavaScript for Animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Find all sections to fade in
+            const sections = document.querySelectorAll('.fade-in-section');
+
+            if (!sections.length) {
+                return;
+            }
+
+            // Set up the Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Add 'is-visible' class when the element is in view
+                        entry.target.classList.add('is-visible');
+                        
+                        // Optional: Stop observing after it's visible
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            // Observe each section
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
